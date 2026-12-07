@@ -252,7 +252,6 @@ save_table(outcome_dist, "table_03_outcome_distributions",
 diag_lines <- readLines(diagnostics_path)
 sec <- diag_lines[(grep("^## 1\\.", diag_lines) + 1):(grep("^## 2\\.", diag_lines) - 1)]
 rel_rows <- grep("^\\| ", sec, value = TRUE)[-1]
-rel_rows <- rel_rows[!grepl("^\\|-", rel_rows)]
 reliability <- do.call(rbind, lapply(strsplit(rel_rows, "\\|"), function(cells) {
   cells <- trimws(cells[-1])
   data.frame(scale = cells[1], items = as.integer(cells[2]),
